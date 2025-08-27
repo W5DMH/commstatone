@@ -443,17 +443,21 @@ class Ui_MainWindow(QWidget):
         pios = "aarch64"
         winos = "Windows"
         linuxos = "Linux"
+        macos = "macOS"
         if pios in (platform.platform()):
             print("Commstat this is Pi 64bit OS")
             OS = "pi"
             bull1 = 0
             bull2 = 4
-        if winos in (platform.platform()):
+        elif winos in (platform.platform()):
             print("Commstat this is Windows OS")
             OS_Directed = "\DIRECTED.TXT"
         # sudo apt install ./python-pyqt5.qtwebengine_5.15.2-2_arm64.deb
-        if linuxos in (platform.platform()):
+        elif linuxos in (platform.platform()):
             print("Commstat this is Linux OS")
+            OS_Directed = "/DIRECTED.TXT"
+        elif macos in (platform.platform()):
+            print("Commstat this is MacOS")
             OS_Directed = "/DIRECTED.TXT"
 
         else:
@@ -813,7 +817,7 @@ class Ui_MainWindow(QWidget):
         
     def directed(self):
         global directedcounter
-        with open(path) as f, open('output.txt', 'w') as fout:
+        with open(path, 'r', encoding='utf-8', errors='ignore') as f, open('output.txt', 'w') as fout:
             fout.writelines(reversed(f.readlines()))
         text = open('output.txt').read()
         text_edit_widget = QPlainTextEdit(text)
