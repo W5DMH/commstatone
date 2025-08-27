@@ -64,17 +64,22 @@ def oscheck():
     pios = "aarch64"
     winos = "Windows"
     linuxos = "Linux"
+    macos = "macOS"
+
     if pios in (platform.platform()):
         print("Datareader this is Pi 64bit OS")
         OS = "pi"
         bull1 = 0
         bull2 = 4
-    if winos in (platform.platform()):
+    elif winos in (platform.platform()):
         print("Datareader this is Windows OS")
         OS_Directed = "\DIRECTED.TXT"
         # sudo apt install ./python-pyqt5.qtwebengine_5.15.2-2_arm64.deb
-    if linuxos in (platform.platform()):
+    elif linuxos in (platform.platform()):
         print("Datareader this is Linux OS")
+        OS_Directed = "/DIRECTED.TXT"
+    elif macos in (platform.platform()):
+        print("Datareader this is macOS")
         OS_Directed = "/DIRECTED.TXT"
 
     else:
@@ -124,7 +129,7 @@ def parseDirected():
 
     conn = sqlite3.connect("traffic.db3")
     cur = conn.cursor()
-    datafile = open("copyDIRECTED.TXT", "r")
+    datafile = open("copyDIRECTED.TXT", "r",encoding='utf-8', errors='ignore')
     lines = datafile.readlines()
     last_lines = lines[-50:]
     for num, str1 in enumerate(last_lines, 1):

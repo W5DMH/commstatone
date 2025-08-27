@@ -17,6 +17,7 @@ def oscheck():
     pios = "aarch64"
     lin = "Linux"
     win = "Windows"
+    mac = "macOS"
     if pios in (platform.platform()):
         print("This is Pi 64bit OS")
         osver = "pi"
@@ -37,6 +38,10 @@ def oscheck():
     elif win in (platform.platform()):
         print("This is Windows")
         osver = win
+        test_python()
+    elif mac in (platform.platform()):
+        osver = mac
+        print("This is macOS")
         test_python()
     else:
         print("Commstat does not recognize this operating system and cannot proceed.")
@@ -88,6 +93,9 @@ def test_python():
     elif "pi" or "Linux" in osver:
         print("Installing for Linux Mint 20-21 Mate or Pi4 Bullseye 64bit")
         lininstall()
+    elif "macOS" in osver:
+        print("Installing for macOS")
+        macinstall()
     else:
         print("system not recognized")
 
@@ -126,6 +134,13 @@ def wininstall():
     install(sixthmodule)
     install(seventhmodule)
     runsettings()
+
+def macinstall():
+    modules = ["pyqt5", "PyQtWebEngine", "feedparser", "file-read-backwards", "folium", "pandas", "maidenhead","psutil"]
+    for module in modules:
+        install(module)
+    runsettings()
+
 
 
 oscheck()

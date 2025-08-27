@@ -11,6 +11,7 @@ import sqlite3
 from configparser import ConfigParser
 import re
 from time import strftime
+from webbrowser import MacOSXOSAScript
 from PyQt5.QtWebEngineWidgets import QWebEngineView
 from PyQt5.QtCore import QDateTime, Qt, QDate
 from PyQt5.QtWidgets import QMessageBox
@@ -493,16 +494,20 @@ class Ui_Form_Net_Manager(object):
         pios = "aarch64"
         winos = "Windows"
         linuxos = "Linux"
+        macos = "macOS"
         if pios in (platform.platform()):
             #print("Commstat this is Pi 64bit OS")
             OS = "pi"
             bull1 = 0
             bull2 = 4
-        if winos in (platform.platform()):
+        elif winos in (platform.platform()):
             #print("Commstat this is Windows OS")
             OS_Reports = "reports\\"
         # sudo apt install ./python-pyqt5.qtwebengine_5.15.2-2_arm64.deb
-        if linuxos in (platform.platform()):
+        elif linuxos in (platform.platform()):
+            #print("Commstat this is Linux OS")
+            OS_Reports = "reports/"
+        elif macos in (platform.platform()):
             #print("Commstat this is Linux OS")
             OS_Reports = "reports/"
 

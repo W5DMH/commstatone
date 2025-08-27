@@ -459,19 +459,23 @@ class Ui_FormSettings(object):
         pios = "aarch64"
         winos = "Windows"
         linuxos = "Linux"
+        macos = "macOS"
+
         if pios in (platform.platform()):
             print("This is Pi 64bit OS")
             OS = "pi"
             bull1 = 0
             bull2 = 4
-        if winos in (platform.platform()):
+        elif winos in (platform.platform()):
             print("This is Windows OS")
             OS_Directed = "\DIRECTED.TXT"
         # sudo apt install ./python-pyqt5.qtwebengine_5.15.2-2_arm64.deb
-        if linuxos in (platform.platform()):
+        elif linuxos in (platform.platform()):
             print("This is Linux OS")
             OS_Directed = "/DIRECTED.TXT"
-
+        elif macos in (platform.platform()):
+            print("This is macOS")
+            OS_Directed = "/DIRECTED.TXT"
         else:
             # print("This is not 64bit PiOS")
             # OS = "Mint"
@@ -615,6 +619,8 @@ class Ui_FormSettings(object):
 
 
         path_to_file = (path+""+OS_Directed)
+        print(path_to_file)
+
         if not os.path.exists(path_to_file):
             msg = QMessageBox()
             msg.setWindowTitle("CommStatX error")
